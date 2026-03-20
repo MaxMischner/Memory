@@ -1,0 +1,377 @@
+@use 'variables' as *;
+
+.game-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: $color-dark;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 112px;
+  gap: 54px;
+
+  // ── Header ───────────────────────────────────────────────
+  &__header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 24px;
+    width: 1219px;
+    height: 102px;
+    background: rgba(253, 150, 201, 0.2);
+    border-radius: 10px;
+
+    .game-screen__exit-btn { justify-self: end; }
+  }
+
+  // ── Score-Board ───────────────────────────────────────────
+  .score-board {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0 16px;
+    gap: 40px;
+    width: 182px;
+    height: 54px;
+    background: #FFFFFF;
+    border-radius: 10px;
+  }
+
+  .score-item {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    &__icon {
+      width: 22px;
+      height: 28px;
+      background: center / contain no-repeat;
+    }
+
+    &__name {
+      display: none; // hidden by default; shown via theme override (code vibes)
+    }
+
+    &__points {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 38px;
+    }
+
+    &--blue {
+      .score-item__icon   { background-image: url('/header/chess_pawn.svg'); }
+      .score-item__points { color: #097FC5; }
+    }
+
+    &--orange {
+      .score-item__icon   { background-image: url('/header/chess_pawn_orange.svg'); }
+      .score-item__points { color: #EA6900; }
+    }
+  }
+
+  // Active player indicator
+  .active-player {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+
+    &__label {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 40px;
+      letter-spacing: 0.07em;
+      color: $color-white;
+    }
+
+    &__box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4px 8px;
+      width: 41px;
+      height: 40px;
+      border-radius: 3px;
+    }
+
+    &__icon {
+      width: 25px;
+      height: 32px;
+      background: center / contain no-repeat;
+    }
+
+    &--blue   .active-player__icon { background-image: url('/header/chess_pawn.svg'); }
+    &--orange .active-player__icon { background-image: url('/header/chess_pawn_orange.svg'); }
+  }
+
+  // Exit game button
+  &__exit-btn {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 20px;
+    gap: 10px;
+    width: 195px;
+    height: 54px;
+    background: rgba(237, 27, 118, 0.08);
+    border: 2px solid #E71C4F;
+    border-radius: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 25px;
+    letter-spacing: 0.04em;
+    color: $color-white;
+    cursor: pointer;
+  }
+
+
+  // ── Game board grid ────────────────────────────────────────
+  &__board {
+    display: grid;
+    gap: $gap-md;
+
+    &--4x4 { grid-template-columns: repeat(4, $card-size); }
+    &--4x6 { grid-template-columns: repeat(6, $card-size); }
+    &--6x6 { grid-template-columns: repeat(6, $card-size); }
+  }
+}
+
+// ── Theme: Gaming (default) ────────────────────────────────
+// Base styles above are the gaming theme
+
+// ── Theme: DA Projects ─────────────────────────────────────
+[data-theme="da"] {
+  .game-screen__header {
+    background: #F0F3F4;
+  }
+
+  .score-board {
+    width: 156px;
+  }
+
+  .score-item {
+    gap: 4px;
+
+    &__icon   { width: 20px; height: 25px; }
+    &__points { font-family: 'Figtree', sans-serif; }
+
+    &--blue   .score-item__points { color: #097FC5; }
+    &--orange .score-item__points { color: #EA6900; }
+  }
+
+  .active-player {
+    &__label { font-family: 'Figtree', sans-serif; font-weight: 700; color: #1E7594; }
+    &__box   { border-radius: 8px; }
+    &--blue   .active-player__box { background: #097FC5; }
+    &--orange .active-player__box { background: #EA6900; }
+  }
+
+  .game-screen__exit-btn {
+    background: #BFE5F2;
+    border: none;
+    color: #1E7594;
+    font-family: 'Figtree', sans-serif;
+    letter-spacing: 0;
+    width: 172px;
+  }
+}
+
+// ── Theme: Foods ────────────────────────────────────────────
+[data-theme="foods"] {
+  .game-screen__header {
+    background: #F0E5D9;
+  }
+
+  .score-board {
+    width: 159px;
+  }
+
+  .score-item {
+    gap: 4px;
+
+    &__icon   { width: 20px; height: 25px; }
+    &__points { font-family: 'Delius Unicase', sans-serif; }
+
+    &--blue   .score-item__points { color: #097FC5; }
+    &--orange .score-item__points { color: #EA6900; }
+  }
+
+  .active-player {
+    &__label { font-family: 'Klee One', sans-serif; font-weight: 600; color: #A45212; }
+    &__box   { border-radius: 8px; }
+    &--blue   .active-player__box { background: #097FC5; }
+    &--orange .active-player__box { background: #EA6900; }
+  }
+
+  .game-screen__exit-btn {
+    background: #FFF9F2;
+    border: 3px solid #F3832D;
+    color: #F3832D;
+    font-family: 'Delius Unicase', sans-serif;
+    font-size: 16px;
+    line-height: 21px;
+    letter-spacing: 0;
+    width: 173px;
+    height: 46px;
+  }
+}
+
+// ── Theme: Code Vibes ───────────────────────────────────────
+[data-theme="code"] {
+  .game-screen__header {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    padding: 0;
+    width: 1217px;
+    height: 62px;
+    background: transparent;
+    border-radius: 0;
+
+    .game-screen__exit-btn { margin-left: auto; justify-self: auto; }
+  }
+
+  .score-board {
+    background: rgba(134, 233, 214, 0.2);
+    border-radius: 0;
+    padding: 17px 20px;
+    gap: 20px;
+    width: 292px;
+    height: 62px;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .score-item {
+    gap: 4px;
+    align-items: center;
+
+    &__icon {
+      width: 24px;
+      height: 20px;
+      mask: url('/header/label.svg') center / contain no-repeat;
+      -webkit-mask: url('/header/label.svg') center / contain no-repeat;
+    }
+    &__name   {
+      display: block;
+      font-family: 'Red Rose', serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 30px;
+    }
+    &__points {
+      font-family: 'October Devanagari', sans-serif;
+      font-size: 24px;
+      line-height: 29px;
+    }
+
+    &--blue {
+      .score-item__icon   { background: $color-player-blue; }
+      .score-item__name   { color: $color-player-blue; }
+      .score-item__points { color: $color-player-blue; }
+    }
+    &--orange {
+      .score-item__icon   { background: $color-player-orange; }
+      .score-item__name   { color: $color-player-orange; }
+      .score-item__points { color: $color-player-orange; }
+    }
+  }
+
+  .active-player {
+    gap: 8px;
+    margin-left: 170px;
+
+    &__label {
+      font-family: 'Red Rose', serif;
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 32px;
+      letter-spacing: 0;
+    }
+    &__box  { width: 29px; height: 24px; border-radius: 0; padding: 0; background: transparent; }
+    &__icon {
+      display: block;
+      width: 29px;
+      height: 24px;
+      background: center / contain no-repeat;
+      mask: none;
+      -webkit-mask: none;
+    }
+
+    &--blue   .active-player__icon { background-image: url('/header/label.svg'); }
+    &--orange .active-player__icon { background-image: url('/header/label_orange.svg'); }
+  }
+
+  .game-screen__exit-btn {
+    background: rgba(134, 233, 214, 0.2);
+    border: 1px solid #4DD5BC;
+    border-radius: 0;
+    width: 207px;
+    height: 62px;
+    font-family: 'Red Rose', serif;
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: 0;
+    color: $color-white;
+  }
+}
+
+// ── Card ───────────────────────────────────────────────────
+.card {
+  width: $card-size;
+  height: $card-size;
+  cursor: pointer;
+  perspective: 600px;
+
+  &__inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+  }
+
+  &--flipped .card__inner {
+    transform: rotateY(180deg);
+  }
+
+  &__front,
+  &__back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__back {
+    background: linear-gradient(212.26deg, $color-teal 29.42%, $color-teal-dark 123.94%);
+  }
+
+  &__front {
+    background: $color-white;
+    transform: rotateY(180deg);
+
+    img {
+      width: 80%;
+      height: 80%;
+      object-fit: contain;
+    }
+  }
+
+  &--matched .card__front {
+    background: rgba($color-teal, 0.2);
+    border: 2px solid $color-teal;
+  }
+}

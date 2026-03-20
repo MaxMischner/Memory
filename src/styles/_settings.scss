@@ -1,0 +1,307 @@
+@use 'variables' as *;
+
+// ── Settings page — fixed canvas 1440×1024px ──────────────
+.settings-screen {
+  position: relative;
+  width: 1440px;
+  height: 1024px;
+  background: $settings-bg;
+  overflow: hidden;
+}
+
+// ── Main card — full canvas, children absolutely positioned ─
+.settings-card {
+  position: absolute;
+  inset: 0;
+
+  // Content container — Figma: 1103×539px at top:243 left:170
+  &__body {
+    position: absolute;
+    top: 243px;
+    left: 170px;
+    width: 1103px;
+    height: 539px;
+    display: flex;
+    flex-direction: row;
+    gap: 59px;            // 1103 - 458 - 586 = 59px
+    overflow: hidden;
+  }
+
+  // Left container — selection options, 458×539px
+  &__left {
+    width: 458px;
+    height: 539px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    padding: 20px 24px;
+    overflow: hidden;
+  }
+
+  // Right container — 586px wide (566 + 20px)
+  &__right {
+    width: 586px;
+    height: 539px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  // Title — Figma: top 114px (243−129), left 170px
+  &__title {
+    position: absolute;
+    top: 114px;
+    left: 170px;
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: 54px;
+    line-height: 67px;
+    color: $settings-text;
+
+    // Yellow underline + diamond handled via __title-line span
+  }
+
+  // Underline bar with diamond at the left end
+  &__title-line {
+    display: block;
+    position: relative;
+    width: 251px;
+    height: 0;
+    border: 2px solid $color-yellow;
+    margin-top: 8px;
+    margin-left: 12px;      // offset so diamond doesn't clip
+
+    // Diamond at left end
+    &::before {
+      content: '';
+      position: absolute;
+      left: -18px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 20px;
+      height: 20px;
+      background: $color-yellow;
+    }
+  }
+}
+
+// ── Single settings section ─────────────────────────────────
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  // Heading row: Almarai 700 24px, text is dark #303131
+  &__heading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    font-family: $font-secondary;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 27px;
+    color: #303131;
+
+    svg,
+    &-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+  }
+
+  // Options list: indent 44px (Figma: padding 0 0 0 44px), gap 12px
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 44px;
+  }
+
+  // Radio-style option button — Almarai 400, 20px
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-family: $font-secondary;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 22px;
+    color: $settings-text;
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+
+    // Radio circle (fiber_manual_record)
+    &::before {
+      content: '';
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #6D6D6D;
+      flex-shrink: 0;
+    }
+
+    // Active state: bold
+    &--active {
+      font-weight: 700;
+    }
+
+    // Line indicator — hidden by default, visible + diamond when option is active
+    &-line {
+      display: none;
+    }
+
+    &--active &-line {
+      display: inline-block;
+      position: relative;
+      width: 41px;
+      height: 0;
+      border: 2px solid $color-yellow;
+      margin-left: 10px;
+      vertical-align: middle;
+      flex-shrink: 0;
+
+      // Diamond at right end
+      &::after {
+        content: '';
+        position: absolute;
+        right: -12px;
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+        width: 14px;
+        height: 14px;
+        background: $color-yellow;
+      }
+    }
+  }
+}
+
+// ── Per-section icon colors (Figma: palette=#DA1EBA, chess_pawn=#1AE5BE, style=#0635C9) ──
+#section-theme  .settings-section__heading-icon { color: #DA1EBA; }
+#section-player .settings-section__heading-icon { color: #1AE5BE; }
+#section-size   .settings-section__heading-icon { color: #0635C9; }
+
+// ── Active radio fill per theme (data-theme attribute selectors) ──
+[data-theme="code"] .settings-section__option--active::before {
+  border-color: $theme-code-card;
+  background: radial-gradient(circle, $theme-code-card 40%, transparent 45%);
+}
+
+[data-theme="gaming"] .settings-section__option--active::before {
+  border-color: $theme-gaming-card;
+  background: radial-gradient(circle, $theme-gaming-card 40%, transparent 45%);
+}
+
+[data-theme="da"] .settings-section__option--active::before {
+  border-color: $theme-da-card;
+  background: radial-gradient(circle, $theme-da-card 40%, transparent 45%);
+}
+
+[data-theme="foods"] .settings-section__option--active::before {
+  border-color: $theme-foods-card;
+  background: radial-gradient(circle, $theme-foods-card 40%, transparent 45%);
+}
+
+// ── Theme preview (right column, top) ──────────────────────
+// Figma: Frame 629 — 460×412px, border-radius 16px, padding 17px 7px
+.theme-preview {
+  width: 460px;
+  height: 412px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 17px 7px;
+  gap: 10px;
+  background: #E8E2DC;          // neutral fallback
+
+  // Code vibes: dark gradient (Figma: linear-gradient 223.71deg)
+  &--code {
+    background: linear-gradient(223.71deg, #303131 43.86%, #6D6D6D 122.2%);
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+// ── Navigation bar (below preview, right column) ───────────
+.settings-nav {
+  width: 586px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 14px 10px;
+  background: $settings-row-bg;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+
+  // Nav labels — Almarai 400, 20px
+  &__item {
+    font-family: $font-secondary;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 22px;
+    color: $settings-text;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    white-space: nowrap;
+  }
+
+  // Yellow diagonal separator — Figma: 56px, border 8px, rotate -109.33deg
+  &__sep {
+    width: 56px;
+    height: 0;
+    border: 4px solid $color-yellow;
+    transform: rotate(109.33deg);
+    flex-shrink: 0;
+  }
+
+  // Start button — 126×53px, Red Rose 700, 20px
+  &__item--active:disabled {
+    background: #DBDBD6;
+    cursor: not-allowed;
+  }
+
+  &__item--active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    img {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    width: 126px;
+    height: 53px;
+    padding: 0;
+    background: $color-yellow;
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 25px;
+    color: $settings-text;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 16px;
+  }
+}

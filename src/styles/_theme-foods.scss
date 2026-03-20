@@ -1,0 +1,89 @@
+@use 'variables' as *;
+
+[data-theme="foods"] {
+
+  // ── Page background ───────────────────────────────────
+  &.game-screen {
+    background: #F6F6F6;
+  }
+
+  // ── Header ────────────────────────────────────────────
+  .game-screen__header {
+    background: #F0E5D9;
+    border-radius: 10px;
+  }
+
+  // ── Score board ───────────────────────────────────────
+  .score-board {
+    background: #FFFFFF;
+    border-radius: 10px;
+  }
+
+  .score-item {
+    &__name,
+    &__points {
+      font-family: 'Delius Unicase', sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+    }
+
+    &--blue {
+      .score-item__name,
+      .score-item__points { color: #097FC5; }
+      .score-item__label  { background: #097FC5; }
+    }
+
+    &--orange {
+      .score-item__name,
+      .score-item__points { color: #EA6900; }
+      .score-item__label  { background: #F58E39; }
+    }
+  }
+
+  // ── Active player indicator ───────────────────────────
+  .active-player {
+    &__label {
+      font-family: 'Delius Unicase', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      color: #A45212;
+    }
+
+    &--blue   .active-player__dot { background: #097FC5; }
+    &--orange .active-player__dot { background: #F58E39; }
+  }
+
+  // ── Exit button ───────────────────────────────────────
+  .game-screen__exit-btn {
+    background: #FFF9F2;
+    border: 3px solid #F3832D;
+    border-radius: 10px;
+    color: #F3832D;
+    font-family: 'Delius Unicase', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+  }
+
+  // ── Cards ─────────────────────────────────────────────
+  .card {
+    width: 122px;
+    height: 120px;
+
+    &__back {
+      background: #F4ECE4;
+      border-radius: 12px;
+      box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    &__front {
+      background: #F3832D;
+      border-radius: 12px;
+      box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    &--matched .card__front {
+      background: #F7E6D5;
+      border: 2px solid #F3832D;
+    }
+  }
+}

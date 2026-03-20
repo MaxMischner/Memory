@@ -1,0 +1,124 @@
+@use 'variables' as *;
+
+.home-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: $color-dark;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  // Decorative controller in the background
+  &__bg-icon {
+    position: absolute;
+    left: -88px;
+    bottom: 150px;
+    width: 414px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  // Text area: "It's play time." + "Ready to play?"
+  &__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: $gap-sm;
+    margin-bottom: $gap-xl;
+  }
+
+  &__subtitle {
+    font-family: $font-secondary;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 54px;
+    color: $color-white;
+  }
+
+  &__title {
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: clamp(60px, 10vw, 140px);
+    line-height: 1.25;
+    color: $color-white;
+  }
+
+  // Play button
+  &__button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 24px;
+    gap: $gap-md;
+    background: $color-yellow;
+    cursor: pointer;
+    border: none;
+    transform-origin: center center;
+    transform: scaleX(1);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &:hover {
+      transform: scaleX(1.08);
+    }
+
+    // Controller icon
+    &-icon {
+      display: flex;
+      align-items: center;
+
+      img {
+        width: 44px;
+        height: 32px;
+        transform-origin: center center;
+        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+    }
+
+    // Arrow icon
+    &-arrow {
+      position: relative;
+      width: 33px;
+      height: 24px;
+
+      img {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+    }
+
+    &-icon--default,
+    &-arrow--default {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    &-icon--hover,
+    &-arrow--hover {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    &-label {
+      font-family: $font-primary;
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 50px;
+      color: $color-dark;
+    }
+
+    // Hover: controller dreht sich und wird größer, arrow crossfaded
+    &:hover {
+      .home-screen__button-icon img {
+        transform: rotate(-25deg) scale(1.4);
+      }
+
+      .home-screen__button-arrow--default { opacity: 0; transform: scale(0.7); }
+      .home-screen__button-arrow--hover   { opacity: 1; transform: scale(1);   }
+    }
+  }
+}

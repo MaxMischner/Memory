@@ -1,0 +1,344 @@
+@use 'variables' as *;
+
+// ── Game Over Screen ───────────────────────────────────────
+.gameover-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: $color-dark;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 124px;
+
+  // "GAME OVER" lettering
+  &__title {
+    position: relative;
+
+    // White base layer
+    &--white {
+      color: $color-white;
+      font-family: $font-primary;
+      font-weight: 700;
+      font-size: clamp(60px, 10vw, 121px);
+    }
+
+    // Teal offset layer with glow effect
+    &--teal {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      color: $color-teal;
+      font-family: $font-primary;
+      font-weight: 700;
+      font-size: clamp(60px, 10vw, 121px);
+      filter: drop-shadow(-7px 0px 8px rgba(77, 213, 188, 0.5));
+    }
+  }
+
+  // Final score display
+  &__score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+
+    &-label {
+      font-family: $font-primary;
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 32px;
+      text-align: center;
+      color: $color-white;
+    }
+
+    &-box {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      padding: 17px 20px;
+      gap: 32px;
+      background: $color-teal-bg;
+    }
+  }
+
+  // Back to home button
+  &__home-btn {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $btn-padding;
+    gap: $gap-sm;
+    background: $color-teal-bg;
+    border: 1px solid $color-teal;
+    color: $color-white;
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: 24px;
+    cursor: pointer;
+  }
+}
+
+// ── Game Lost Screen ───────────────────────────────────────
+.gamelost-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 104px;
+  overflow: hidden;
+
+  &[data-theme="foods"]  { background: #F3832D; }
+  &[data-theme="da"]     { background: #1E7594; }
+  &[data-theme="gaming"] { background: #294F60; }
+  &[data-theme="code"]   { background: #303131; }
+
+  // ── Title ─────────────────────────────────────────────────
+  &__title {
+    text-align: center;
+    margin: 0;
+  }
+
+  &[data-theme="foods"]  .gamelost-screen__title {
+    font-family: 'Klee One', sans-serif;
+    font-weight: 600;
+    font-size: 130px;
+    line-height: 1.45;
+    color: #FFFFFF;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  }
+  &[data-theme="da"]     .gamelost-screen__title {
+    font-family: 'Figtree', sans-serif;
+    font-weight: 800;
+    font-size: 130px;
+    line-height: 1.2;
+    color: #FD5B4F;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  }
+  &[data-theme="gaming"] .gamelost-screen__title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 124px;
+    line-height: 1.25;
+    color: #ED1B76;
+    letter-spacing: 0.07em;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  }
+  // Code Vibes: teal text, white "layer" simuliert via text-shadow versatz
+  &[data-theme="code"]   .gamelost-screen__title {
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: clamp(60px, 10vw, 121px);
+    color: $color-teal;
+    text-shadow:
+      -4px -2px 0 $color-white,
+      -7px 0px 8px rgba(77, 213, 188, 0.5);
+  }
+
+  // ── Score section ─────────────────────────────────────────
+  &__score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  &__score-label {
+    text-align: center;
+    color: $color-white;
+  }
+
+  &[data-theme="foods"]  .gamelost-screen__score-label { font-family: 'Klee One', sans-serif;   font-weight: 600; font-size: 42px;  line-height: 61px; }
+  &[data-theme="da"]     .gamelost-screen__score-label { font-family: 'Figtree', sans-serif;    font-weight: 500; font-size: 40px;  line-height: 48px; }
+  &[data-theme="gaming"] .gamelost-screen__score-label { font-family: 'Orbitron', sans-serif;   font-weight: 700; font-size: 28px;  line-height: 35px; letter-spacing: 0.07em; }
+  &[data-theme="code"]   .gamelost-screen__score-label { font-family: $font-primary;             font-weight: 400; font-size: 26px;  line-height: 32px; }
+
+  // ── Score box ─────────────────────────────────────────────
+  &__score-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background: $color-white;
+  }
+
+  &[data-theme="foods"]  .gamelost-screen__score-box { padding: 0 16px;    gap: 40px; height: 76px; border-radius: 0; }
+  &[data-theme="da"]     .gamelost-screen__score-box { padding: 0 16px;    gap: 40px; height: 76px; border-radius: 10px; }
+  &[data-theme="gaming"] .gamelost-screen__score-box { padding: 8px 16px;  gap: 40px; height: 66px; border-radius: 10px; }
+  &[data-theme="code"]   .gamelost-screen__score-box { padding: 17px 20px; gap: 32px; height: 62px; border-radius: 0; background: rgba(134, 233, 214, 0.2); }
+
+  // ── Score items ───────────────────────────────────────────
+  .gamelost-score-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+
+    &__icon {
+      background: center / contain no-repeat;
+      flex-shrink: 0;
+    }
+
+    &__name {
+      display: none;
+    }
+
+    &__points {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    &--blue   .gamelost-score-item__icon   { background-image: url('/header/chess_pawn.svg'); }
+    &--orange .gamelost-score-item__icon   { background-image: url('/header/chess_pawn_orange.svg'); }
+    &--blue   .gamelost-score-item__points { color: #097FC5; }
+    &--orange .gamelost-score-item__points { color: #EA6900; }
+  }
+
+  // Foods
+  &[data-theme="foods"] .gamelost-score-item {
+    &__icon   { width: 24px; height: 30px; }
+    &__points { font-family: 'Red Rose', serif;    font-size: 40px; line-height: 50px; }
+  }
+
+  // DA Projects
+  &[data-theme="da"] .gamelost-score-item {
+    &__icon   { width: 24px; height: 30px; }
+    &__points { font-family: 'Figtree', sans-serif; font-size: 38px; line-height: 46px; }
+  }
+
+  // Gaming
+  &[data-theme="gaming"] .gamelost-score-item {
+    &__icon   { width: 26px; height: 32px; }
+    &__points { font-family: 'Orbitron', sans-serif; font-size: 40px; line-height: 50px; }
+  }
+
+  // Code Vibes
+  &[data-theme="code"] .gamelost-score-item {
+    gap: 4px;
+
+    &__icon {
+      width: 24px;
+      height: 20px;
+      background-image: none;
+      mask: none;
+    }
+    &__name {
+      display: block;
+      font-family: $font-primary;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 30px;
+    }
+    &__points { font-family: 'October Devanagari', sans-serif; font-size: 24px; line-height: 29px; }
+
+    .gamelost-score-item--blue   .gamelost-score-item__icon { background: url('/header/label.svg')        center / contain no-repeat; }
+    .gamelost-score-item--orange .gamelost-score-item__icon { background: url('/header/label_orange.svg') center / contain no-repeat; }
+    .gamelost-score-item--blue   .gamelost-score-item__name   { color: $color-player-blue; }
+    .gamelost-score-item--orange .gamelost-score-item__name   { color: $color-player-orange; }
+    .gamelost-score-item--blue   .gamelost-score-item__points { color: $color-player-blue; }
+    .gamelost-score-item--orange .gamelost-score-item__points { color: $color-player-orange; }
+  }
+
+  // ── Home button ───────────────────────────────────────────
+  &__home-btn {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $btn-padding;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid $color-white;
+    color: $color-white;
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: 24px;
+    cursor: pointer;
+  }
+}
+
+// ── Winner Screen ──────────────────────────────────────────
+.winner-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: $color-dark;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $gap-xl;
+  overflow: hidden;
+
+  // Confetti top image — behind all content
+  &__confetti-top {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1440px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  // Text area
+  &__text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $gap-sm;
+  }
+
+  &__headline {
+    font-family: $font-primary;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 50px;
+    text-align: center;
+    color: $color-white;
+  }
+
+  &__winner-name {
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: 60px;
+    line-height: 75px;
+    text-align: center;
+
+    &--blue   { color: $color-player-blue; }
+    &--orange { color: $color-player-orange; }
+  }
+
+  // Player figure
+  &__player-img {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    height: 250px;
+    object-fit: contain;
+  }
+
+  // Back to home button
+  &__home-btn {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $btn-padding;
+    gap: $gap-sm;
+    background: $color-teal-bg;
+    border: 1px solid $color-teal;
+    color: $color-white;
+    font-family: $font-primary;
+    font-weight: 700;
+    font-size: 24px;
+    cursor: pointer;
+  }
+}

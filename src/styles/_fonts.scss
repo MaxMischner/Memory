@@ -1,0 +1,99 @@
+// ── Base fonts ─────────────────────────────────────────────
+@font-face {
+  font-family: 'Almarai';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/almarai-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Almarai';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/almarai-bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Red Rose';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/red-rose-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Red Rose';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/red-rose-bold.ttf') format('truetype');
+}
+
+// ── Gaming theme font ──────────────────────────────────────
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/orbitron-bold.ttf') format('truetype');
+}
+
+// ── DA Projects theme font ─────────────────────────────────
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/figtree-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/figtree-bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./fonts/figtree-extrabold.ttf') format('truetype');
+}
+
+// ── Foods theme fonts ──────────────────────────────────────
+@font-face {
+  font-family: 'Klee One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/klee-one-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Klee One';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/klee-one-semibold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Delius Unicase';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/delius-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Delius Unicase';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/delius-bold.ttf') format('truetype');
+}

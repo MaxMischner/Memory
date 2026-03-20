@@ -1,0 +1,89 @@
+@use 'variables' as *;
+
+[data-theme="gaming"] {
+
+  // ── Page background ───────────────────────────────────
+  &.game-screen {
+    background: #294F60;
+  }
+
+  // ── Header ────────────────────────────────────────────
+  .game-screen__header {
+    background: rgba(253, 150, 201, 0.2);
+    border-radius: 10px;
+  }
+
+  // ── Score board ───────────────────────────────────────
+  .score-board {
+    background: #FFFFFF;
+    border-radius: 10px;
+  }
+
+  .score-item {
+    &__name,
+    &__points {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+    }
+
+    &--blue {
+      .score-item__name,
+      .score-item__points { color: #097FC5; }
+      .score-item__label  { background: #097FC5; }
+    }
+
+    &--orange {
+      .score-item__name,
+      .score-item__points { color: #EA6900; }
+      .score-item__label  { background: #EA6900; }
+    }
+  }
+
+  // ── Active player indicator ───────────────────────────
+  .active-player {
+    &__label {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #FFFFFF;
+    }
+
+    &--blue   .active-player__dot { background: #1FAAFC; }
+    &--orange .active-player__dot { background: #EA6900; }
+  }
+
+  // ── Exit button ───────────────────────────────────────
+  .game-screen__exit-btn {
+    background: rgba(237, 27, 118, 0.08);
+    border: 2px solid #E71C4F;
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  // ── Cards ─────────────────────────────────────────────
+  .card {
+    width: 105px;
+    height: 120px;
+
+    &__back {
+      background: #F6F1F3;
+      border-radius: 12px;
+      box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    &__front {
+      background: linear-gradient(147.13deg, #ED1B76 1.28%, #0A2835 142.53%);
+      border-radius: 12px;
+      box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    &--matched .card__front {
+      background: linear-gradient(147.13deg, rgba(237, 27, 118, 0.4) 1.28%, rgba(10, 40, 53, 0.4) 142.53%);
+      border: 2px solid #ED1B76;
+    }
+  }
+}
