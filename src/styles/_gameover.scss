@@ -193,8 +193,8 @@
       text-align: right;
     }
 
-    &--blue   .gamelost-score-item__icon   { background-image: url('/header/chess_pawn.svg'); }
-    &--orange .gamelost-score-item__icon   { background-image: url('/header/chess_pawn_orange.svg'); }
+    &--blue   .gamelost-score-item__icon   { background-image: url('../header/chess_pawn.svg'); }
+    &--orange .gamelost-score-item__icon   { background-image: url('../header/chess_pawn_orange.svg'); }
     &--blue   .gamelost-score-item__points { color: #097FC5; }
     &--orange .gamelost-score-item__points { color: #EA6900; }
   }
@@ -236,8 +236,8 @@
     }
     &__points { font-family: 'October Devanagari', sans-serif; font-size: 24px; line-height: 29px; }
 
-    .gamelost-score-item--blue   .gamelost-score-item__icon { background: url('/header/label.svg')        center / contain no-repeat; }
-    .gamelost-score-item--orange .gamelost-score-item__icon { background: url('/header/label_orange.svg') center / contain no-repeat; }
+    .gamelost-score-item--blue   .gamelost-score-item__icon { background: url('../header/label.svg')        center / contain no-repeat; }
+    .gamelost-score-item--orange .gamelost-score-item__icon { background: url('../header/label_orange.svg') center / contain no-repeat; }
     .gamelost-score-item--blue   .gamelost-score-item__name   { color: $color-player-blue; }
     .gamelost-score-item--orange .gamelost-score-item__name   { color: $color-player-orange; }
     .gamelost-score-item--blue   .gamelost-score-item__points { color: $color-player-blue; }

@@ -64,12 +64,12 @@
     }
 
     &--blue {
-      .score-item__icon   { background-image: url('/header/chess_pawn.svg'); }
+      .score-item__icon   { background-image: url('../header/chess_pawn.svg'); }
       .score-item__points { color: #097FC5; }
     }
 
     &--orange {
-      .score-item__icon   { background-image: url('/header/chess_pawn_orange.svg'); }
+      .score-item__icon   { background-image: url('../header/chess_pawn_orange.svg'); }
       .score-item__points { color: #EA6900; }
     }
   }
@@ -106,8 +106,8 @@
       background: center / contain no-repeat;
     }
 
-    &--blue   .active-player__icon { background-image: url('/header/chess_pawn.svg'); }
-    &--orange .active-player__icon { background-image: url('/header/chess_pawn_orange.svg'); }
+    &--blue   .active-player__icon { background-image: url('../header/chess_pawn.svg'); }
+    &--orange .active-player__icon { background-image: url('../header/chess_pawn_orange.svg'); }
   }
 
   // Exit game button
@@ -258,8 +258,8 @@
     &__icon {
       width: 24px;
       height: 20px;
-      mask: url('/header/label.svg') center / contain no-repeat;
-      -webkit-mask: url('/header/label.svg') center / contain no-repeat;
+      mask: url('../header/label.svg') center / contain no-repeat;
+      -webkit-mask: url('../header/label.svg') center / contain no-repeat;
     }
     &__name   {
       display: block;
@@ -307,8 +307,8 @@
       -webkit-mask: none;
     }
 
-    &--blue   .active-player__icon { background-image: url('/header/label.svg'); }
-    &--orange .active-player__icon { background-image: url('/header/label_orange.svg'); }
+    &--blue   .active-player__icon { background-image: url('../header/label.svg'); }
+    &--orange .active-player__icon { background-image: url('../header/label_orange.svg'); }
   }
 
   .game-screen__exit-btn {

@@ -13,10 +13,12 @@ const THEME_CONFIG: Record<Theme, ThemeConfig> = {
   foods:  { folder: 'foods',         component: '3',  back: 'Back.svg' },
 };
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 // Builds all 18 card image paths for a given theme
 function getCardImages(theme: Theme): string[] {
   const { folder, component } = THEME_CONFIG[theme];
-  const base = `/${folder}/Property%201=Component%20${component}`;
+  const base = `${BASE_URL}${folder}/Property%201=Component%20${component}`;
 
   return [
     `${base}.svg`,
@@ -27,7 +29,7 @@ function getCardImages(theme: Theme): string[] {
 // Returns the back card path for a given theme
 export function getCardBack(theme: Theme): string {
   const { folder, back } = THEME_CONFIG[theme];
-  return `/${folder}/${back}`;
+  return `${BASE_URL}${folder}/${back}`;
 }
 
 // Returns shuffled card pairs for the given theme and board size

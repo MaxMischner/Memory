@@ -1,4 +1,5 @@
 export type Player = 'blue' | 'orange';
+const BASE_URL = import.meta.env.BASE_URL;
 
 export function renderGameOver(scoreBlue: number, scoreOrange: number): string {
   return `
@@ -39,10 +40,10 @@ export function renderGameOver(scoreBlue: number, scoreOrange: number): string {
 type Theme = 'code' | 'gaming' | 'da' | 'foods';
 
 const WINNER_IMAGES: Record<Theme, Record<Player, string>> = {
-  code:   { blue: '/code vibes/Player_blue.svg',    orange: '/code vibes/Player.svg' },
-  gaming: { blue: '/gaming/pockal 1.svg',            orange: '/gaming/pockal 1.svg' },
-  da:     { blue: '/DA projects/chess_pawn_blue.svg', orange: '/DA projects/chess_pawn.svg' },
-  foods:  { blue: '/foods/winner_blue.svg',          orange: '/foods/winner_orange.png' },
+  code:   { blue: `${BASE_URL}code%20vibes/Player_blue.svg`,      orange: `${BASE_URL}code%20vibes/Player.svg` },
+  gaming: { blue: `${BASE_URL}gaming/pockal%201.svg`,             orange: `${BASE_URL}gaming/pockal%201.svg` },
+  da:     { blue: `${BASE_URL}DA%20projects/chess_pawn_blue.svg`, orange: `${BASE_URL}DA%20projects/chess_pawn.svg` },
+  foods:  { blue: `${BASE_URL}foods/winner_blue.svg`,             orange: `${BASE_URL}foods/winner_orange.png` },
 };
 
 export function renderGameLost(scoreBlue: number, scoreOrange: number, theme: Theme): string {
@@ -80,7 +81,7 @@ export function renderWinner(winner: Player, theme: Theme): string {
   const winnerLabel = winner === 'blue' ? 'BLUE PLAYER' : 'ORANGE PLAYER';
   const playerSrc   = WINNER_IMAGES[theme][winner];
   const confetti    = theme === 'code'
-    ? `<img class="winner-screen__confetti-top" src="/code vibes/confetti.svg" alt="" aria-hidden="true" />`
+    ? `<img class="winner-screen__confetti-top" src="${BASE_URL}code%20vibes/confetti.svg" alt="" aria-hidden="true" />`
     : '';
 
   return `

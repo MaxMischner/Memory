@@ -1,10 +1,12 @@
 export type Theme = 'code' | 'gaming' | 'da' | 'foods';
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 const THEMES: { id: Theme; label: string; visual: string }[] = [
-  { id: 'code',   label: 'Code vibes theme',  visual: '/code%20vibes/Theme%20Visual_code_vibes.svg' },
-  { id: 'gaming', label: 'Gaming theme',       visual: '/gaming/Theme%20Visual_gaming.svg' },
-  { id: 'da',     label: 'DA Projects theme',  visual: '/DA%20projects/Theme%20Visual_da_prject.png' },
-  { id: 'foods',  label: 'Foods theme',        visual: '/foods/Theme%20Visual_foods.svg' },
+  { id: 'code',   label: 'Code vibes theme',  visual: `${BASE_URL}code%20vibes/Theme%20Visual_code_vibes.svg` },
+  { id: 'gaming', label: 'Gaming theme',       visual: `${BASE_URL}gaming/Theme%20Visual_gaming.svg` },
+  { id: 'da',     label: 'DA Projects theme',  visual: `${BASE_URL}DA%20projects/Theme%20Visual_da_prject.png` },
+  { id: 'foods',  label: 'Foods theme',        visual: `${BASE_URL}foods/Theme%20Visual_foods.svg` },
 ];
 
 const SIZE_LABELS: Record<string, string> = {
@@ -45,7 +47,7 @@ export function renderSettings(
             <!-- Game themes -->
             <div class="settings-section" id="section-theme">
               <div class="settings-section__heading">
-                <img class="settings-section__heading-icon" src="/palette/game_themes.svg" alt="game themes icon" />
+                <img class="settings-section__heading-icon" src="${BASE_URL}palette/game_themes.svg" alt="game themes icon" />
                 Game themes
               </div>
               <div class="settings-section__options" id="options-theme">
@@ -56,7 +58,7 @@ export function renderSettings(
             <!-- Choose player -->
             <div class="settings-section" id="section-player">
               <div class="settings-section__heading">
-                <img class="settings-section__heading-icon" src="/palette/choose_player.svg" alt="choose player icon" />
+                <img class="settings-section__heading-icon" src="${BASE_URL}palette/choose_player.svg" alt="choose player icon" />
                 Choose player
               </div>
               <div class="settings-section__options" id="options-player">
@@ -74,7 +76,7 @@ export function renderSettings(
             <!-- Board size -->
             <div class="settings-section" id="section-size">
               <div class="settings-section__heading">
-                <img class="settings-section__heading-icon" src="/palette/board_size.svg" alt="board size icon" />
+                <img class="settings-section__heading-icon" src="${BASE_URL}palette/board_size.svg" alt="board size icon" />
                 Board size
               </div>
               <div class="settings-section__options" id="options-size">
@@ -113,7 +115,7 @@ export function renderSettings(
               <div class="settings-nav__sep"></div>
               <span class="settings-nav__item" id="nav-size">${activeSize ? SIZE_LABELS[activeSize] : 'Boardsize'}</span>
               <button class="settings-nav__item settings-nav__item--active" id="btn-play" ${canStart ? '' : 'disabled'}>
-                <img src="/palette/smart_display.svg" alt="" />
+                <img src="${BASE_URL}palette/smart_display.svg" alt="" />
                 Start
               </button>
             </nav>
