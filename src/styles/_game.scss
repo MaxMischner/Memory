@@ -375,3 +375,305 @@
     border: 2px solid $color-teal;
   }
 }
+
+// ── Exit modal ────────────────────────────────────────────
+.exit-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  &__dialog {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 40px;
+    gap: 40px;
+    border-radius: 20px;
+    width: 481px;
+    min-height: 254px;
+    background: #F0F6F9;
+  }
+
+  &__content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 54px;
+  }
+
+  &__title {
+    margin: 0;
+    width: 376px;
+    max-width: 100%;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 40px;
+    letter-spacing: 0.02em;
+    color: #294F60;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+  }
+
+  &__btn {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 20px;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  &__btn--cancel {
+    width: 201px;
+    height: 44px;
+    background: #ED1B76;
+    border: 1px solid #E71C4F;
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  &__btn--confirm {
+    width: 176px;
+    height: 44px;
+    background: rgba(237, 27, 118, 0.08);
+    border: 2px solid #E71C4F;
+    border-radius: 10px;
+    color: #ED1B76;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 0.04em;
+  }
+}
+
+[data-theme="da"] {
+  .exit-modal__dialog {
+    width: 456px;
+    min-height: 253px;
+    background: #F0F6F9;
+  }
+
+  .exit-modal__title {
+    font-family: 'Figtree', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #294F60;
+  }
+
+  .exit-modal__actions {
+    width: 278px;
+  }
+
+  .exit-modal__btn--cancel {
+    width: 140px;
+    height: 43px;
+    background: #BFE5F2;
+    border: none;
+    box-shadow: 3px 3px 5px rgba(47, 46, 46, 0.2);
+    color: #1E7594;
+    font-family: 'Figtree', sans-serif;
+    font-size: 16px;
+    line-height: 19px;
+    letter-spacing: 0;
+  }
+
+  .exit-modal__btn--confirm {
+    width: 114px;
+    height: 43px;
+    background: #FD8A81;
+    border: none;
+    box-shadow: 3px 3px 5px rgba(47, 46, 46, 0.2);
+    color: #FFFFFF;
+    font-family: 'Figtree', sans-serif;
+    font-size: 16px;
+    line-height: 19px;
+    letter-spacing: 0;
+  }
+}
+
+[data-theme="foods"] {
+  .exit-modal__dialog {
+    width: 456px;
+    min-height: 256px;
+    background: #F6F6F6;
+  }
+
+  .exit-modal__title {
+    font-family: 'Klee One', sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    color: #A45212;
+    letter-spacing: 0;
+  }
+
+  .exit-modal__btn--cancel {
+    width: 211px;
+    height: 45px;
+    background: #FFAB3E;
+    border: 3px solid #F3832D;
+    color: #FFFFFF;
+    font-family: 'Delius Unicase', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 21px;
+    letter-spacing: 0;
+  }
+
+  .exit-modal__btn--confirm {
+    width: 141px;
+    height: 46px;
+    background: #FFF9F2;
+    border: 3px solid #F3832D;
+    color: #F3832D;
+    font-family: 'Delius Unicase', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 21px;
+    letter-spacing: 0;
+  }
+}
+
+[data-theme="code"] {
+  .exit-modal__dialog {
+    width: 539px;
+    min-height: 270px;
+    background: #FFFFFF;
+    border-radius: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 54px;
+  }
+
+  .exit-modal__content {
+    width: 459px;
+    gap: 54px;
+  }
+
+  .exit-modal__title {
+    width: 459px;
+    font-family: 'Red Rose', serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: 0;
+    color: #303131;
+  }
+
+  .exit-modal__actions {
+    width: 354px;
+  }
+
+  .exit-modal__btn--cancel {
+    width: 182px;
+    height: 57px;
+    background: rgba(134, 233, 214, 0.14);
+    border: 2px solid #4DD5BC;
+    border-radius: 0;
+    color: #4DD5BC;
+    font-family: 'Red Rose', serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 25px;
+    letter-spacing: 0;
+  }
+
+  .exit-modal__btn--confirm {
+    width: 148px;
+    height: 57px;
+    background: #66CFBC;
+    border: none;
+    border-radius: 0;
+    color: #FFFFFF;
+    font-family: 'Red Rose', serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 25px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .exit-modal__dialog {
+    width: calc(100vw - 32px);
+    min-height: auto;
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .exit-modal__content {
+    gap: 24px;
+  }
+
+  .exit-modal__title {
+    width: 100%;
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .exit-modal__actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .exit-modal__btn,
+  .exit-modal__btn--cancel,
+  .exit-modal__btn--confirm,
+  [data-theme="da"] .exit-modal__btn--cancel,
+  [data-theme="da"] .exit-modal__btn--confirm,
+  [data-theme="foods"] .exit-modal__btn--cancel,
+  [data-theme="foods"] .exit-modal__btn--confirm,
+  [data-theme="code"] .exit-modal__btn--cancel,
+  [data-theme="code"] .exit-modal__btn--confirm {
+    width: 100%;
+    height: auto;
+    min-height: 46px;
+  }
+
+  [data-theme="code"] .exit-modal__dialog {
+    width: calc(100vw - 32px);
+    border-radius: 10px;
+  }
+
+  [data-theme="code"] .exit-modal__content,
+  [data-theme="code"] .exit-modal__title,
+  [data-theme="code"] .exit-modal__actions,
+  [data-theme="da"] .exit-modal__actions {
+    width: 100%;
+  }
+}

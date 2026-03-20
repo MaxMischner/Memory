@@ -88,7 +88,7 @@ export function renderSettings(
                 >24 cards<span class="settings-section__option-line"></span></button>
                 <button
                   class="settings-section__option${activeSize === '6x6' ? ' settings-section__option--active' : ''}"
-                  data-size="8x8"
+                  data-size="6x6"
                 >36 cards<span class="settings-section__option-line"></span></button>
               </div>
             </div>

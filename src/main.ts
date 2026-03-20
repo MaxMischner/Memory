@@ -107,10 +107,45 @@ function showGame(size: '4x4' | '4x6' | '6x6', player: 'blue' | 'orange', theme:
       .join('');
   }
 
-  document.getElementById('btn-exit')?.addEventListener('click', showHome);
+  setupExitModal(theme);
 
   initGame(player, images.length / 2, (scores) => {
     showGameOver(scores['blue'], scores['orange'], player, theme);
+  });
+}
+
+function setupExitModal(theme: Theme): void {
+  const modal = document.getElementById('exit-modal') as HTMLDivElement | null;
+  const openBtn = document.getElementById('btn-exit') as HTMLButtonElement | null;
+  const cancelBtn = document.getElementById('btn-exit-cancel') as HTMLButtonElement | null;
+  const confirmBtn = document.getElementById('btn-exit-confirm') as HTMLButtonElement | null;
+  const backdrop = document.getElementById('exit-modal-backdrop') as HTMLDivElement | null;
+
+  if (!modal || !openBtn || !cancelBtn || !confirmBtn || !backdrop) return;
+
+  if (theme === 'foods') {
+    cancelBtn.textContent = 'No, back to game';
+  }
+
+  const closeModal = (): void => {
+    modal.hidden = true;
+  };
+
+  openBtn.addEventListener('click', () => {
+    modal.hidden = false;
+  });
+
+  cancelBtn.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+
+  confirmBtn.addEventListener('click', () => {
+    showHome();
+  });
+
+  document.addEventListener('keydown', (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && !modal.hidden) {
+      closeModal();
+    }
   });
 }
 

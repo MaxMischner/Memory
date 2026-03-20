@@ -41,6 +41,20 @@ export function renderGame(size: BoardSize, activePlayer: Player, theme: Theme):
         <!-- Cards are rendered dynamically by game logic -->
       </div>
 
+      <!-- Exit confirmation modal -->
+      <div class="exit-modal" id="exit-modal" hidden>
+        <div class="exit-modal__backdrop" id="exit-modal-backdrop"></div>
+        <div class="exit-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title">
+          <div class="exit-modal__content">
+            <p class="exit-modal__title" id="exit-modal-title">Are you sure you want to quit the game?</p>
+            <div class="exit-modal__actions">
+              <button class="exit-modal__btn exit-modal__btn--cancel" id="btn-exit-cancel" type="button">Back to game</button>
+              <button class="exit-modal__btn exit-modal__btn--confirm" id="btn-exit-confirm" type="button">Exit game</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </section>
   `;
 }
